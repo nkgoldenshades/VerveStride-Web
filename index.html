@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
-  <base href="/">
+  <base href="$FLUTTER_BASE_HREF">
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Intelligence that moves with you. A private AI companion, personal diary for notes, fitness tracker, and wellness assistant designed for those who refuse to compromise between premium experience and personal privacy.">
+  <meta name="description" content="Intelligence that moves with you. A private AI companion, personal diary for notes, fitness tracker, and wellness assistant designed for those who refuse to compromise between premium experience and personal privacy. Powered by VerveStride AI — the same technology powering VaultWheels (transport platform) and VaultSales (sales platform), ready to connect 6 billion people worldwide.">
   
   <!-- Premium Positioning -->
   <meta name="apple-mobile-web-app-title" content="VerveStride AI">
@@ -23,6 +23,7 @@
     "name": "VerveStride AI",
     "applicationCategory": "HealthApplication",
     "operatingSystem": "Web, Android, iOS, Windows, macOS, Linux",
+    "url": "https://vervestrideai.com",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -34,13 +35,14 @@
       "ratingValue": "4.9",
       "ratingCount": "1247"
     },
-    "description": "Premium AI-powered fitness and wellness assistant with voice commands, intelligent coaching, and privacy-first design.",
+    "description": "Premium AI-powered fitness and wellness assistant with voice commands, intelligent coaching, and privacy-first design. Part of VerveStride AI ecosystem that powers VaultWheels (transport) and VaultSales (sales).",
     "features": [
       "AI Personal Trainer",
       "Voice-Activated Assistant",
       "Meal Analysis with AI",
       "Real-time Form Check",
       "Smart Reminders",
+      "Cloud Backup & Sync",
       "Privacy-First Design",
       "No Subscriptions Required"
     ]
@@ -49,7 +51,7 @@
   
   <!-- Premium Brand Signals -->
   <!-- Keywords for SEO -->
-  <meta name="keywords" content="AI assistant, personal AI, fitness AI, private AI, voice AI, AI companion, intelligent assistant, AI fitness coach, privacy-first AI, premium AI, conversational AI, AI wellness, smart fitness, AI health assistant, personal diary, digital diary, private notes, journal app, wellness diary, fitness journal">
+  <meta name="keywords" content="AI assistant, personal AI, fitness AI, private AI, voice AI, AI companion, intelligent assistant, AI fitness coach, privacy-first AI, premium AI, conversational AI, AI wellness, smart fitness, AI health assistant, personal diary, digital diary, private notes, journal app, wellness diary, fitness journal, cloud backup, data sync, cloud sync, secure backup, VerveStride, VaultWheels, transport platform, VaultSales, sales platform, 6 billion people">
   <meta name="author" content="VerveStride AI">
   <meta name="robots" content="index, follow">
 
@@ -63,14 +65,14 @@
   <!-- Open Graph Meta Tags -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="VerveStride AI — Intelligence. Privacy. Elegance.">
-  <meta property="og:description" content="Advanced AI technology that respects who you are. Voice-activated intelligence, personal diary for notes, real-time insights, personalized guidance—all while keeping your data entirely yours.">
+  <meta property="og:description" content="Advanced AI technology that respects who you are. Voice-activated intelligence, personal diary for notes, real-time insights, personalized guidance—all while keeping your data entirely yours. Also powers VaultWheels (transport) and VaultSales (sales) platforms, ready to connect 6 billion people.">
   <meta property="og:url" content="https://vervestrideai.com/">
   <meta property="og:image" content="https://vervestrideai.com/icons/Icon-512.png">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VerveStride AI — Designed for people who value privacy">
-  <meta name="twitter:description" content="The most personal AI assistant and diary. Powerful enough to understand you. Private enough to trust. Beautiful enough to love.">
+  <meta name="twitter:description" content="The most personal AI assistant and diary. Powerful enough to understand you. Private enough to trust. Beautiful enough to love. Same AI powering VaultWheels and VaultSales, ready to connect 6 billion people.">
   <meta name="twitter:image" content="https://vervestrideai.com/icons/Icon-512.png">
 
   <!-- Google Sign-In -->
@@ -114,6 +116,10 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-storage-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-analytics-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-messaging-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-check-compat.js"></script>
+  
+  <!-- reCAPTCHA for App Check -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   
   <!-- Web Push Notification Manager -->
   <script src="web-push-manager.js" defer></script>
