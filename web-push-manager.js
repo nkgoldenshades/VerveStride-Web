@@ -133,6 +133,63 @@ class WebPushManager {
     });
   }
 
+  // Cloud Backup notifications
+  sendCloudBackupNotification(type, data = {}) {
+    let title, body, icon = '/icons/Icon-192.png';
+
+    switch (type) {
+      case 'sync_complete':
+        title = '☁️ Backup Complete';
+        body = `Your AI conversations backed up successfully. Last sync: ${new Date().toLocaleTimeString()}`;
+        break;
+      case 'sync_failed':
+        title = '⚠️ Backup Failed';
+        body = data.error || 'Could not backup to cloud. Check your connection and try again.';
+        icon = '/icons/Icon-warning.png';
+        break;
+      case 'restore_complete':
+        title = '✅ Restore Complete';
+        body = `${data.messageCount || 'Your'} conversations restored from cloud backup.`;
+        break;
+      case 'credits_low':
+        title = '💳 Low Credits';
+        body = `${data.creditsRemaining || 'You have'} credits left for cloud backup (5 needed per sync).`;
+        icon = '/icons/Icon-info.png';
+        break;
+      case 'sync_progress':
+        title = '☁️ Syncing...';
+        body = data.message || 'Backing up your AI conversations to the cloud.';
+        break;
+      default:
+        return;
+    }
+
+    this.showNotification(title, body, icon, {
+      tag: `backup-${type}`,
+      url: '/settings/cloud-backup',
+      type,
+      ...data
+    });
+  }
+
+  // Send all notification types
+  notify(type, options = {}) {
+    const notificationTypes = {
+      cloud_backup_sync_complete: () => this.sendCloudBackupNotification('sync_complete', options),
+      cloud_backup_sync_failed: () => this.sendCloudBackupNotification('sync_failed', options),
+      cloud_backup_restore_complete: () => this.sendCloudBackupNotification('restore_complete', options),
+      cloud_backup_credits_low: () => this.sendCloudBackupNotification('credits_low', options),
+      cloud_backup_progress: () => this.sendCloudBackupNotification('sync_progress', options),
+    };
+
+    if (notificationTypes[type]) {
+      console.log(`🔔 Sending notification: ${type}`);
+      notificationTypes[type]();
+    } else {
+      console.warn(`Unknown notification type: ${type}`);
+    }
+  }
+
   // Show browser notification
   showNotification(title, body, icon, data = {}) {
     if ('Notification' in window && Notification.permission === 'granted') {
