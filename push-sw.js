@@ -171,6 +171,18 @@ self.addEventListener('message', (event) => {
         case 'CLEAR_NOTIFICATIONS':
             clearAllNotifications(payload.tag);
             break;
+        case 'CLOUD_BACKUP_SYNC_COMPLETE':
+            handleCloudBackupNotification('sync_complete', payload);
+            break;
+        case 'CLOUD_BACKUP_SYNC_FAILED':
+            handleCloudBackupNotification('sync_failed', payload);
+            break;
+        case 'CLOUD_BACKUP_RESTORE_COMPLETE':
+            handleCloudBackupNotification('restore_complete', payload);
+            break;
+        case 'CLOUD_BACKUP_CREDITS_LOW':
+            handleCloudBackupNotification('credits_low', payload);
+            break;
         default:
             console.warn('Unknown message type:', type);
     }
@@ -217,6 +229,65 @@ async function clearAllNotifications(tag) {
     const notifications = await self.registration.getNotifications({ tag });
     notifications.forEach(notification => notification.close());
     console.log(`Cleared ${notifications.length} notifications`);
+}
+
+// Cloud Backup Notification Handler
+async function handleCloudBackupNotification(type, data) {
+    let title, body, icon = '/icons/Icon-192.png', options = {};
+
+    switch (type) {
+        case 'sync_complete':
+            title = '☁️ Backup Complete';
+            body = `Your AI conversations backed up successfully. ${data.messageCount ? `Synced ${data.messageCount} messages.` : ''}`;
+            options = {
+                tag: 'backup-sync-complete',
+                requireInteraction: false
+            };
+            break;
+        case 'sync_failed':
+            title = '⚠️ Backup Failed';
+            body = data.error || 'Could not backup to cloud. Check your connection and try again.';
+            icon = '/icons/Icon-warning.png';
+            options = {
+                tag: 'backup-sync-failed',
+                requireInteraction: true
+            };
+            break;
+        case 'restore_complete':
+            title = '✅ Restore Complete';
+            body = `${data.messageCount || 'Your'} conversations restored from cloud backup.`;
+            options = {
+                tag: 'backup-restore-complete',
+                requireInteraction: false
+            };
+            break;
+        case 'credits_low':
+            title = '💳 Low Credits';
+            body = `${data.creditsRemaining || 'You have'} credits left. Cloud backup costs 5 credits per sync.`;
+            icon = '/icons/Icon-info.png';
+            options = {
+                tag: 'backup-credits-low',
+                requireInteraction: true
+            };
+            break;
+        default:
+            return;
+    }
+
+    // Show notification
+    await self.registration.showNotification(title, {
+        body,
+        icon,
+        badge: '/icons/Icon-192.png',
+        ...options,
+        data: {
+            url: '/settings/cloud-backup',
+            type,
+            ...data
+        }
+    });
+
+    console.log(`☁️ Cloud backup notification sent: ${type}`);
 }
 
 // Utility function
