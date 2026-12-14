@@ -1,0 +1,84 @@
+# VerveStride Web - GitHub Pages Repository
+# ONLY compiled web files allowed - NO source code or secrets
+
+# Block ALL source code
+*.dart
+*.java
+*.kt
+*.swift
+*.h
+*.m
+lib/
+android/
+ios/
+macos/
+windows/
+linux/
+
+# Block Firebase Functions and backend code
+functions/
+*.ts
+*.tsx
+
+# Block configuration and secrets
+.env
+.env.*
+*.config.js
+*.config.ts
+firebase.json
+.firebaserc
+firestore.rules
+firestore.indexes.json
+storage.rules
+database.rules.json
+auth_config.json
+
+# Block development files
+.kiro/
+.agents/
+.artifacts/
+.vscode/
+.idea/
+*.iml
+.metadata
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.yaml
+pubspec.lock
+analysis_options.yaml
+
+# Block documentation and markdown (except README if needed)
+*.md
+!README.md
+
+# Block build scripts
+*.bat
+*.sh
+Makefile
+
+# Block test files
+test/
+*_test.dart
+integration_test/
+
+# Allow ONLY these web files:
+!*.html
+!*.js
+!*.css
+!*.json
+!*.wasm
+!*.png
+!*.jpg
+!*.jpeg
+!*.gif
+!*.svg
+!*.webp
+!*.ico
+!*.ttf
+!*.otf
+!*.woff
+!*.woff2
+!*.tflite
+!CNAME
+!.gitignore
